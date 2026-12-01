@@ -32,7 +32,17 @@ def main() -> int:
         site_url,
     )
 
-    required_files = ["index.html", "styles.css", "script.js", ".nojekyll", "robots.txt", "sitemap.xml"]
+    required_files = [
+        "index.html",
+        "styles.css",
+        "script.js",
+        "favicon.png",
+        "favicon.ico",
+        "apple-touch-icon.png",
+        ".nojekyll",
+        "robots.txt",
+        "sitemap.xml",
+    ]
     missing_dist = [f for f in required_files if not (DIST / f).is_file()]
     ok &= check(not missing_dist, "Built dist/ core files present", f"missing={missing_dist}")
     if missing_dist:

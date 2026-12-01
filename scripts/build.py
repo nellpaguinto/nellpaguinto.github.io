@@ -61,12 +61,21 @@ def build() -> None:
     (DIST / "styles.css").write_text(css, encoding="utf-8")
     (DIST / "script.js").write_text(js, encoding="utf-8")
 
+    root_files = ["favicon.png", "favicon.ico", "apple-touch-icon.png"]
+    copied_bytes = 0
+    for name in root_files:
+        src = ROOT / name
+        if not src.is_file():
+            raise FileNotFoundError(f"Root static file missing: {name}")
+        dst = DIST / name
+        shutil.copy2(src, dst)
+        copied_bytes += dst.stat().st_size
+
     asset_refs = set(re.findall(r'assets/[^\s"\')>]+', stamped_html + "\n" + css + "\n" + js))
     og_rel = str(cfg.get("ogImage", "")).lstrip("/")
     if og_rel.startswith("assets/"):
         asset_refs.add(og_rel)
 
-    copied_bytes = 0
     for rel in sorted(asset_refs):
         src = ROOT / rel
         if not src.is_file():
